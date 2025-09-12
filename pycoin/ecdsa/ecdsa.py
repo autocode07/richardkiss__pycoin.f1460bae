@@ -115,7 +115,6 @@ def public_pair_for_secret_exponent(generator, secret_exponent):
 def public_pair_for_x(generator, x, is_even):
     curve = generator.curve()
     p = curve.p()
-    alpha = ( pow(x, 3, p)  + curve.a() * x + curve.b() ) % p
     beta = numbertheory.modular_sqrt(alpha, p)
     if is_even == bool(beta & 1):
         return (x, p - beta)

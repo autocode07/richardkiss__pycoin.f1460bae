@@ -105,13 +105,17 @@ class Key(object):
         Return the WIF representation of this key, if available.
         If use_uncompressed is not set, the preferred representation is returned.
         """
-        wif_prefix = wif_prefix_for_netcode(self._netcode)
-        secret_exponent = self.secret_exponent()
-        if secret_exponent is None:
+        if self.secret_exponent() is None:
             return None
-        return secret_exponent_to_wif(secret_exponent,
-                                      compressed=not self._use_uncompressed(use_uncompressed),
-                                      wif_prefix=wif_prefix)
+    
+        wif_prefix = wif_prefix_for_netcode(self._netcode)
+        use_uncompressed = self._use_uncompressed(use_uncompressed)
+    
+        return secret_exponent_to_wif(
+            self.secret_exponent(), 
+            compressed=not use_uncompressed, 
+            wif_prefix=wif_prefix
+        )
 
     def public_pair(self):
         """
