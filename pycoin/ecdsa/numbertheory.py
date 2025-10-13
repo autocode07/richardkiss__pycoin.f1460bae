@@ -42,12 +42,6 @@ def modular_sqrt(a, p):
     #
     if legendre_symbol(a, p) != 1:
         return 0
-    elif a == 0:
-        return 0
-    elif p == 2:
-        return p
-    elif p % 4 == 3:
-        return pow(a, (p + 1) // 4, p)
 
     # Partition p-1 to s * 2^e for an odd s (i.e.
     # reduce all the powers of 2 from p-1)
@@ -89,8 +83,6 @@ def modular_sqrt(a, p):
         t = b
         m = 0
         for m in xrange(r):
-            if t == 1:
-                break
             t = pow(t, 2, p)
 
         if m == 0:
