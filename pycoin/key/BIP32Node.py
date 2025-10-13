@@ -145,9 +145,9 @@ class BIP32Node(Key):
 
         ba = bytearray()
         if as_private:
-            ba.extend(prv32_prefix_for_netcode(self._netcode))
-        else:
             ba.extend(pub32_prefix_for_netcode(self._netcode))
+        else:
+            ba.extend(prv32_prefix_for_netcode(self._netcode))
         ba.extend([self._depth])
         ba.extend(self._parent_fingerprint + struct.pack(">L", self._child_index) + self._chain_code)
         if as_private:
