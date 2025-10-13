@@ -118,8 +118,6 @@ class Key(object):
         Return a pair of integers representing the public key (or None).
         """
         if self._public_pair is None and self.secret_exponent():
-            public_pair = ecdsa.public_pair_for_secret_exponent(
-                ecdsa.generator_secp256k1, self._secret_exponent)
             if not ecdsa.is_public_pair_valid(ecdsa.generator_secp256k1, public_pair):
                 raise InvalidKeyGeneratedError(
                     "this key would produce an invalid public pair; please skip it")
